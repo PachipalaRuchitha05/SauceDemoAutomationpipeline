@@ -1,0 +1,7 @@
+<extentreports>
+    <configuration>
+        <reportName>SauceDemo Login Module Report</reportName>
+        <documentTitle>SauceDemo Automation Login</documentTitle>
+        <theme>standard</theme>
+    </configuration>
+</extentreports>
