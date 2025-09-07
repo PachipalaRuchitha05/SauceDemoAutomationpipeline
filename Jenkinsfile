@@ -9,20 +9,22 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                // Pull code from GitHub
-                git branch: 'main', url: 'https://github.com/username/repo.git'
+                // Pull code from GitHub using PAT credentials
+                git branch: 'main', 
+                    url: 'https://github.com/PachipalaRuchitha05/SauceDemoAutomationpipeline.git', 
+                    credentialsId: 'github-pat'
             }
         }
 
         stage('Build') {
             steps {
-                sh "${MAVEN_HOME}/bin/mvn clean compile"
+                bat "\"${MAVEN_HOME}\\bin\\mvn\" clean compile"
             }
         }
 
         stage('Test') {
             steps {
-                sh "${MAVEN_HOME}/bin/mvn test"
+                bat "\"${MAVEN_HOME}\\bin\\mvn\" test"
             }
             post {
                 always {
@@ -33,7 +35,7 @@ pipeline {
 
         stage('Package') {
             steps {
-                sh "${MAVEN_HOME}/bin/mvn package"
+                bat "\"${MAVEN_HOME}\\bin\\mvn\" package"
             }
         }
 
